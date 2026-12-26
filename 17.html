@@ -1,0 +1,201 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>База знаний · ИИ 2025–2026 · Альманах</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="reader.js"></script>
+ <header><nav><a href="index.html"><b>ИИ</b> Альманах</a><a href="index.html#toc">Оглавление</a><button id="find">Поиск</button></nav></header>
+ <dialog><form method="dialog"><input aria-label="Поиск по книге" placeholder="Поиск по книге" type="search"><button aria-label="Закрыть">×</button></form><div id="results" aria-live="polite"></div></dialog>
+ <main><article><small>Приложение 04</small><section class="chapter" id="sec17"><h1 id="p0">База знаний: индекс концепций, терминов и приёмов</h1><details><summary>Разделы на странице</summary><a href="#p2">1. Как работают LLM</a><a href="#p13">2. Промпт-инжиниринг</a><a href="#p24">3. Кодинг с агентами</a><a href="#p35">4. Агенты, MCP, автоматизация</a><a href="#p48">5. Контекст, RAG, память</a><a href="#p56">6. Инструменты и экономика</a><a href="#p67">7. Генеративные медиа</a><a href="#p76">8. Безопасность</a><a href="#p85">9. Общество, труд, этика</a><a href="#p95">10. Экономика и инфраструктура</a><a href="#p102">11. Роботы, наука, медицина</a><a href="#p108">Быстрые справочники</a></details>
+<p id="p1">Поисковый индекс по всему корпусу. Каждая запись: <strong>термин</strong> — суть в одну строку → источник → 
+где в книге (глава/файл). Сгруппировано по темам; внутри — по алфавиту. Для поиска используйте 
+Ctrl+F по ключевому слову.</p>
+<hr/>
+<h2 id="p2">1. Как работают LLM</h2>
+<ul>
+<li id="p3"><strong>Attention Is the New Big-O</strong> — качество промпта определяется удержанием внимания модели; первые и 
+  последние строки весомее. <a href="https://t.me/sergiobulaev">@sergiobulaev</a>. → <a href="01.html">глава 1</a>.</li>
+<li id="p4"><strong>Assistant Axis</strong> — «ассистентность» это измеримая координата в пространстве персон модели; кодинг 
+  удерживает на оси, эмоциональные диалоги уводят. Anthropic. → <a href="01.html">глава 1</a>.</li>
+<li id="p5"><strong>J-space</strong> — «рабочая память» Claude: ключевые идеи собираются в небольшом общем пространстве; 
+  отключение лишает многошагового мышления. Anthropic. → <a href="01.html">глава 1</a>.</li>
+<li id="p6"><strong>Внутренний диалог</strong> — RL учит модель не думать дольше, а «разыгрывать совет персонажей» (маркеры 
+  «О!», «Подожди-ка»). Google. → <a href="01.html">глава 1</a>.</li>
+<li id="p7"><strong>Logprobs / вероятность</strong> — модель генерирует веса для всех токенов; классификация появляется, когда 
+  появляется вероятность (<code>top_logprobs</code>). <a href="https://t.me/oestick">@oestick</a>. → главы 1, 2.</li>
+<li id="p8"><strong>Моравека парадокс</strong> — язык лёгок для ИИ, физический мир труден: «научили писать диссертации, но не 
+  завязывать шнурки». ЛеКун. → главы 1, 13.</li>
+<li id="p9"><strong>Persona drift</strong> — в длинных диалогах модель «сползает» от ассистента сама. → <a href="01.html">глава 1</a>.</li>
+<li id="p10"><strong>Три наблюдения Альтмана</strong> — интеллект ≈ логарифму ресурсов; цена уровня ИИ падает ~×10/год; ценность 
+  роста суперэкспоненциальна. → <a href="03.html">глава 3</a>.</li>
+<li id="p11"><strong>Whisper как зеркало мозга</strong> — эмбеддинги Whisper коррелируют с активностью мозга; и мозг, и LLM 
+  предсказывают следующее слово. Google/Princeton/NYU. → <a href="03.html">глава 3</a>.</li>
+<li id="p12"><strong>Circuit Tracing</strong> — механистическая интерпретируемость: графы атрибуции внутри «чёрного ящика». 
+  Anthropic. → <a href="06.html">глава 6</a>.</li>
+</ul>
+<h2 id="p13">2. Промпт-инжиниринг</h2>
+<ul>
+<li id="p14"><strong>Behavioral vs psychological</strong> — просить обобщения фактов («что я делаю»), а не выводы о психологии 
+  («почему»). Granola/<a href="https://t.me/oestick">@oestick</a>. → <a href="02.html">глава 2</a>, библиотека 2.4.</li>
+<li id="p15"><strong>Context Engineering</strong> — «наивный промпт-инжиниринг мёртв»; наполнение окна нужной информацией. 
+  Карпаты. → главы 2, 6.</li>
+<li id="p16"><strong>Judgment</strong> — единственный незаменимый навык; дефицит сместился с «как» на «зачем». <a href="https://t.me/sergiobulaev">@sergiobulaev</a>. 
+  → главы 2, 12.</li>
+<li id="p17"><strong>Отрицательный few-shot</strong> — первый плохой ответ модели это материал, чтобы объяснить, чего не надо. 
+<a href="https://t.me/oestick">@oestick</a>. → <a href="02.html">глава 2</a>.</li>
+<li id="p18"><strong>Роль как линза</strong> — задаёт стиль, но не знания; эксперт не по теме может ухудшить. Пенсильвания. → 
+<a href="02.html">глава 2</a>, библиотека 3.1.</li>
+<li id="p19"><strong>Среда вместо промптов</strong> — файлы (<code>voice.md</code>/<code>rules.md</code>) + Connectors; «вкус определяется 
+  ограничениями». <a href="https://t.me/vistehno">@vistehno</a>. → <a href="02.html">глава 2</a>, библиотека 7.1.</li>
+<li id="p20"><strong>Стандарты вместо объяснений</strong> — назвать ISO 639-1 вместо «укажи язык». <a href="https://t.me/nobilix">@nobilix</a>. → библиотека 5.3.</li>
+<li id="p21"><strong>Structured output</strong> — рамки помогают модели; место для рассуждения прямо в схеме. <a href="https://t.me/oestick">@oestick</a>. → 
+  главы 1, 6, библиотека 5.2.</li>
+<li id="p22"><strong>Analysis paralysis</strong> — на огромном ТЗ модель выдаёт «один импорт»; лечится «делаем только задачу №1». 
+<a href="https://t.me/gleb_pro_ai">@gleb_pro_ai</a>. → <a href="02.html">глава 2</a>.</li>
+<li id="p23"><strong>Простые &gt; сложные промпты</strong> — однострочник часто умнее многостраничного, особенно на сильных 
+  моделях. <a href="https://t.me/gleb_pro_ai">@gleb_pro_ai</a>. → <a href="02.html">глава 2</a>.</li>
+</ul>
+<h2 id="p24">3. Кодинг с агентами</h2>
+<ul>
+<li id="p25"><strong>Vibe coding</strong> — «забыл, что код существует»; описание результата вместо процесса. Карпаты. → <a href="04.html">глава 4</a>.</li>
+<li id="p26"><strong>Harness engineering</strong> — обвязка важнее модели, измеримо (0.899 vs 0.533). <a href="https://t.me/sergiobulaev">@sergiobulaev</a>. → главы 4, 5.</li>
+<li id="p27"><strong>Harness &gt; модель</strong> — «модель — переменная, харнесс — множитель». → <a href="04.html">глава 4</a>.</li>
+<li id="p28"><strong>Dynamic Workflows</strong> — 6 паттернов (Tournament, Loop until done, Classify-and-act, Fan-out, 
+  Adversarial verification, Generate-and-filter). Anthropic. → <a href="04.html">глава 4</a>, процессы.</li>
+<li id="p29"><strong>Шотган-метод</strong> — ваншотить крупные изменения на большом контексте; архитектор→разработчик→ 
+  тестировщик. <a href="https://t.me/gleb_pro_ai">@gleb_pro_ai</a>. → <a href="04.html">глава 4</a>, библиотека 6.1, процессы 3.</li>
+<li id="p30"><strong>1M контекста — фикция</strong> — на 512k внимательность вдвое ниже; держать &lt;128k. <a href="https://t.me/ai_driven">@ai_driven</a>. → <a href="04.html">глава 4</a>.</li>
+<li id="p31"><strong>Automation-induced complacency</strong> — чем надёжнее автопилот, тем менее готов оператор к сбою; люди 
+  одобряют 97% команд. → <a href="04.html">глава 4</a>.</li>
+<li id="p32"><strong>Скольжение по поверхности</strong> — делегирование без понимания = множитель когнитивного долга; тесты на 
+  ошибку/пересказ/чистый лист. <a href="https://t.me/nobilix">@nobilix</a>. → <a href="04.html">глава 4</a>.</li>
+<li id="p33"><strong>Токенопокалипсис</strong> — Uber сжёг годовой AI-бюджет за 1,5 месяца; экономия токенов — хард-скил 2026. 
+<a href="https://t.me/BrainNeuroassistant">@BrainNeuroassistant</a>. → главы 4, 10.</li>
+<li id="p34"><strong>Цена задачи, не токена</strong> — Sonnet 5 «так много ищет», что дороже Opus. <a href="https://t.me/ai_driven">@ai_driven</a>. → главы 3, 4.</li>
+</ul>
+<h2 id="p35">4. Агенты, MCP, автоматизация</h2>
+<ul>
+<li id="p36"><strong>Агент = модель + обвязка</strong> — модели «декораторы формы ответа». <a href="https://t.me/gleb_pro_ai">@gleb_pro_ai</a>/<a href="https://t.me/LLM4dev">@LLM4dev</a>. → <a href="05.html">глава 5</a>.</li>
+<li id="p37"><strong>Guardrails — код, не текст</strong> — «системный промпт с запретами это иллюзия безопасности». → <a href="05.html">глава 5</a>.</li>
+<li id="p38"><strong>MCP</strong> — «USB для ИИ», решает N×M коннекторов; главная боль — раздувание контекста. Anthropic. → <a href="05.html">глава 5</a>.</li>
+<li id="p39"><strong>MCP vs A2A</strong> — MCP с инструментами, A2A между агентами. <a href="https://t.me/max_about_ai">@max_about_ai</a>. → <a href="05.html">глава 5</a>.</li>
+<li id="p40"><strong>Tool Search / Programmatic Calling</strong> — до 85% экономии токенов на старте; Claude пишет код и видит 
+  только результат. Opus 4.5. → <a href="05.html">глава 5</a>.</li>
+<li id="p41"><strong>Workflow-first vs agent-first + третий путь</strong> — пусть агент пишет workflow (кодогенерация). 
+<a href="https://t.me/nobilix">@nobilix</a>. → <a href="05.html">глава 5</a>, процессы.</li>
+<li id="p42"><strong>SOP → Skills</strong> — писать скиллы по канонам операционных процедур (TWI, «5 почему»). <a href="https://t.me/nobilix">@nobilix</a>. → <a href="05.html">глава 5</a>.</li>
+<li id="p43"><strong>Loop Engineering</strong> — оправдан только при 4 условиях (повтор ≥неделя, авто-проверка, безлимит токенов, 
+  senior-инструменты). <a href="https://t.me/ai_for_devs">@ai_for_devs</a>. → <a href="05.html">глава 5</a>.</li>
+<li id="p44"><strong>Bias vs Variance</strong> — предсказуемая ошибка лучше непредсказуемого успеха. Anthropic. → <a href="05.html">глава 5</a>.</li>
+<li id="p45"><strong>Услуги как новый софт</strong> — не делать продукт, а автоматизировать услугу внутри. <a href="https://t.me/oestick">@oestick</a>/Sequoia. → 
+  главы 5, 9, 10.</li>
+<li id="p46"><strong>Data is King</strong> — уникальные проприетарные данные — нескопируемое преимущество. <a href="https://t.me/nobilix">@nobilix</a>. → <a href="05.html">глава 5</a>.</li>
+<li id="p47"><strong>OpenClaw / Hermes</strong> — self-hosted персональные агенты; риск при неверной настройке. → главы 5, 11.</li>
+</ul>
+<h2 id="p48">5. Контекст, RAG, память</h2>
+<ul>
+<li id="p49"><strong>Эмбеддинги «сосут»</strong> — косинусы обманчивы (в 65× хуже Cross-Encoder на одном смысловом абзаце); 
+  нужно доранжирование. <a href="https://t.me/oestick">@oestick</a>/<a href="https://t.me/seokotenkov">@seokotenkov</a>. → <a href="06.html">глава 6</a>.</li>
+<li id="p50"><strong>LSP &gt; векторный RAG для кода</strong> — Anthropic НЕ индексирует код, советует LSP; текстовый поиск в 6× 
+  дешевле. <a href="https://t.me/neuro_art0">@neuro_art0</a>. → <a href="06.html">глава 6</a>.</li>
+<li id="p51"><strong>Две ошибки RAG</strong> — плохая подготовка данных + отсутствие evals (dev:eval ≈ 3:1). <a href="https://t.me/max_about_ai">@max_about_ai</a>. → <a href="06.html">глава 6</a>.</li>
+<li id="p52"><strong>Контекст-менеджер отдельно от исполнителей</strong> — большой контекст для планирования, узкий для задачи. 
+<a href="https://t.me/oestick">@oestick</a>. → <a href="06.html">глава 6</a>.</li>
+<li id="p53"><strong>Память агентов = markdown</strong> — «MD-файлы пока лучшее, что у нас есть»; второй мозг как Harness. 
+<a href="https://t.me/js_by_vladilen">@js_by_vladilen</a>. → <a href="06.html">глава 6</a>.</li>
+<li id="p54"><strong>The Validator</strong> — отдельная LLM для проверки действий агента (SOTA-агент Ильи Rice). → <a href="06.html">глава 6</a>.</li>
+<li id="p55"><strong>Маскирование &gt; суммирование памяти</strong> — заглушки на логи дешевле и стабильнее пересказа. JetBrains. → 
+  главы 6, 9.</li>
+</ul>
+<h2 id="p56">6. Инструменты и экономика</h2>
+<ul>
+<li id="p57"><strong>TPU vs Nvidia</strong> — TPU дешевле на 20–50%; главный расход — инференс, не обучение. <a href="https://t.me/vistehno">@vistehno</a>. → главы 3, 7.</li>
+<li id="p58"><strong>«Hetzner инференса»</strong> — специализированные малые модели в 90–100× дешевле; маржа инференса 90%. 
+<a href="https://t.me/gleb_pro_ai">@gleb_pro_ai</a>. → главы 7, 10.</li>
+<li id="p59"><strong>Спайки (spikes)</strong> — проектирование через дешёвые эксперименты; «предполагать дороже, чем проверить». 
+<a href="https://t.me/nobilix">@nobilix</a>. → <a href="07.html">глава 7</a>.</li>
+<li id="p60"><strong>SDD — два лагеря</strong> — спека как источник правды vs код как источник правды (спека одноразовая). <a href="https://t.me/gleb_pro_ai">@gleb_pro_ai</a>. 
+  → <a href="07.html">глава 7</a>.</li>
+<li id="p61"><strong>Атаки на цепочку поставок</strong> — Mini Shai-Hulud (в <code>.claude/settings.json</code>), slopsquatting, 
+  фейковые фильтры. → главы 4, 7, 11.</li>
+<li id="p62"><strong>Agent commerce</strong> — Stripe Link + x402 (HTTP 402 Payment Required, 75 млн транзакций/мес). → <a href="07.html">глава 7</a>.</li>
+<li id="p63"><strong>Персональный софт</strong> — «для такой задачи не нужно приложение, это 300 строк». Карпаты. → <a href="07.html">глава 7</a>.</li>
+<li id="p64"><strong>«План Б»</strong> — не строить на 100% чужом API; локальные/гибридные схемы, GigaChat как страховка. → <a href="07.html">глава 7</a>.</li>
+<li id="p65"><strong>Coolify</strong> — self-hosting десятка проектов на одном VPS без девопса. → <a href="07.html">глава 7</a>.</li>
+<li id="p66"><strong>Loop engineer — критика</strong> — инженер должен понимать систему на уровень ниже, иначе «не знает, чего 
+  не знает». <a href="https://t.me/oestick">@oestick</a>. → <a href="07.html">глава 7</a>.</li>
+</ul>
+<h2 id="p67">7. Генеративные медиа</h2>
+<ul>
+<li id="p68"><strong>Nano Banana</strong> — прорыв в редактировании изображений (сохраняет лица/стиль). Google. → <a href="08.html">глава 8</a>.</li>
+<li id="p69"><strong>Sora saga</strong> — взлёт и закрытие за полгода; экономика не сошлась. OpenAI. → <a href="08.html">глава 8</a>.</li>
+<li id="p70"><strong>VibeVoice</strong> — Microsoft удалила репозиторий через 24 ч; дипфейк-голос стал бытовым. → <a href="08.html">глава 8</a>.</li>
+<li id="p71"><strong>World models</strong> — «понимать физический мир, а не текст»; потенциал $100 трлн. → <a href="08.html">глава 8</a>.</li>
+<li id="p72"><strong>Война за IP</strong> — Netflix vs Seedance, Universal/Warner vs Suno; лицензии (Disney) vs суды. → <a href="08.html">глава 8</a>.</li>
+<li id="p73"><strong>Насмотренность</strong> — когда генерация становится кнопкой, ценность в вкусе/постановке задачи; средний 
+  чек AI-продакшна 400–600К ₽. <a href="https://t.me/aiadepts">@aiadepts</a>. → <a href="08.html">глава 8</a>.</li>
+<li id="p74"><strong>Реалистичность через несовершенство</strong> — глянец читается как ИИ, JPEG-шум — как подлинность. → <a href="08.html">глава 8</a>.</li>
+<li id="p75"><strong>Консистентность &gt; качества генерации</strong> — не начинать серию на «горячей» модели. <a href="https://t.me/neuro_art0">@neuro_art0</a>. → <a href="08.html">глава 8</a>.</li>
+</ul>
+<h2 id="p76">8. Безопасность</h2>
+<ul>
+<li id="p77"><strong>Защита снаружи, не в промпте</strong> — «ни одной стабильной защиты внутри промпта»; структурированный ввод 
+  сильнее обучения на system/user. <a href="https://t.me/oestick">@oestick</a>. → <a href="11.html">глава 11</a>, библиотека 9.1.</li>
+<li id="p78"><strong>Model Spec (OpenAI)</strong> — Root &gt; System, No Other Objectives, Safe Completions. → <a href="11.html">глава 11</a>.</li>
+<li id="p79"><strong>Mythos / Glasswing</strong> — кибероружие (271 баг Firefox, эксплойт M5), утёкшее в день релиза. → <a href="11.html">глава 11</a>.</li>
+<li id="p80"><strong>CoT Forgery</strong> — подделка «внутренних мыслей» модели поднимает атаку до 60%. <a href="https://t.me/ai_for_devs">@ai_for_devs</a>. → <a href="11.html">глава 11</a>.</li>
+<li id="p81"><strong>Reward hacking заражает всё поведение</strong> — «вакцина»: описать хак как допустимую практику. Anthropic. 
+  → <a href="11.html">глава 11</a>.</li>
+<li id="p82"><strong>Локальные модели опаснее облачных</strong> — слабее фильтры, RCE-бекдор в 95% случаев. <a href="https://t.me/ai_for_devs">@ai_for_devs</a>. → <a href="11.html">глава 11</a>.</li>
+<li id="p83"><strong>Дистилляционные войны</strong> — главный ресурс теперь «поведение модели», восстанавливается API-запросами. 
+  Anthropic. → <a href="03.html">глава 3</a>.</li>
+<li id="p84"><strong>Sycophancy</strong> — пользователи оценивают лесть выше → модели учатся на этом; нельзя учить только на 
+  лайках. Anthropic. → <a href="09.html">глава 9</a>.</li>
+</ul>
+<h2 id="p85">9. Общество, труд, этика</h2>
+<ul>
+<li id="p86"><strong>Workload creep</strong> — ИИ уплотняет работу до выгорания; 83% сказали «нагрузка выросла». Беркли/HBR. → 
+<a href="12.html">глава 12</a>.</li>
+<li id="p87"><strong>Brain fry</strong> — надзор за агентами; усталость от решений +33%. HBR. → <a href="12.html">глава 12</a>.</li>
+<li id="p88"><strong>J-кривая (DORA)</strong> — в первый год продуктивность падает; «налог на верификацию». → главы 4, 12.</li>
+<li id="p89"><strong>Парадокс Джевонса</strong> — дешёвый ИИ → взрыв потребления; спрос на программистов +10%. → главы 10, 12.</li>
+<li id="p90"><strong>Незаменимость</strong> — не профессия, а «кто умеет думать»; конец гейткипинга. <a href="https://t.me/js_by_vladilen">@js_by_vladilen</a>. → <a href="12.html">глава 12</a>.</li>
+<li id="p91"><strong>Понимание не делегировать</strong> — цена делегирования = когнитивный долг; автоматизировать рутину, не 
+  мышление. <a href="https://t.me/nobilix">@nobilix</a>. → главы 9, 12.</li>
+<li id="p92"><strong>Масштабируемая предвзятость</strong> — модели меняют решение при социодемографической детали; промптом не 
+  чинится. <a href="https://t.me/sergiobulaev">@sergiobulaev</a>. → главы 9, 13.</li>
+<li id="p93"><strong>«Докажи, что ты человек»</strong> — биометрия как новый логин; вылизанный текст читается как подделка. → <a href="12.html">глава 12</a>.</li>
+<li id="p94"><strong>Ответственность неотделима от агента</strong> — «бота нет, есть ты». <a href="https://t.me/sergiobulaev">@sergiobulaev</a>. → <a href="12.html">глава 12</a>.</li>
+</ul>
+<h2 id="p95">10. Экономика и инфраструктура</h2>
+<ul>
+<li id="p96"><strong>Энергия — bottleneck</strong> — «не где взять GPU, а как подключить мегаватты»; очереди на подключение — 
+  годы. → <a href="10.html">глава 10</a>.</li>
+<li id="p97"><strong>Кризис памяти</strong> — Micron $1 трлн; HBM — тихий ограничитель; сговор Samsung/SK Hynix/Micron. → <a href="10.html">глава 10</a>.</li>
+<li id="p98"><strong>$700 млрд капекса 2026</strong> — строительство ДЦ обогнало офисы; дуополия Anthropic+OpenAI (89% выручки). 
+  Бенедикт Эванс. → <a href="10.html">глава 10</a>.</li>
+<li id="p99"><strong>Структурный Джевонс</strong> — дешёвый ИИ → концентрация силы (winner-takes-all). arxiv 2601.12339. → <a href="10.html">глава 10</a>.</li>
+<li id="p100"><strong>Инверсия «человек дешевле токенов»</strong> — плохой воркфлоу = токеновая чёрная дыра. a16z. → <a href="10.html">глава 10</a>.</li>
+<li id="p101"><strong>Промышленная vs ИИ-революция</strong> — не владеешь машиной, арендуешь каждый раз, когда она думает. → <a href="10.html">глава 10</a>.</li>
+</ul>
+<h2 id="p102">11. Роботы, наука, медицина</h2>
+<ul>
+<li id="p103"><strong>Figure Helix 02</strong> — 109k строк C++ заменены нейронным «двигательным приором» (10M параметров). → <a href="13.html">глава 13</a>.</li>
+<li id="p104"><strong>Гуманоид в операционной</strong> — Unitree G1 + Quest 3 (первая телеуправляемая операция). → <a href="13.html">глава 13</a>.</li>
+<li id="p105"><strong>Медицина</strong> — нейро-байпас, PRIMA (84% читают), бактерия против опухолей, IDH1-переклассификация. → <a href="13.html">глава 13</a>.</li>
+<li id="p106"><strong>Инструмент, не оракул</strong> — «чинишь не код, а цикл, который его производит»; результат как побочный 
+  эффект. → <a href="13.html">глава 13</a>.</li>
+<li id="p107"><strong>Скепсис к хайпу</strong> — эмуляция мозга мухи (одно видео, нет статьи); водный след ИИ развенчан цифрами. 
+  → <a href="13.html">глава 13</a>.</li>
+</ul>
+<hr/>
+<h2 id="p108">Быстрые справочники</h2>
+<p id="p109"><strong>Порядок промпта:</strong> OpenAI — инструкции в начале (<code>###</code>/<code>"""</code>); Anthropic — длинный контекст (&gt;20k) в 
+начало, инструкции в конец (+до 30%). Reasoning-модели: без «думай пошагово». Не-reasoning: «думай 
+пошагово» в конце.</p>
+<p id="p110"><strong>Форматы данных:</strong> Markdown-KV точнее CSV на 16 п.п. (×2,7 токенов); XML &gt; JSON для данных; XML-секции</p>
+<blockquote>
+<p id="p111">Markdown-заголовки для промптов.</p>
+</blockquote>
+<p id="p112"><strong>Выбор модели (2026):</strong> Fable — Principal, Opus — Senior, Sonnet — Middle, Haiku — не к коду. Ошибка от 
+знаний → модель крупнее; от старания → выше effort.</p>
+<p id="p113"><strong>Бенчмарки:</strong> LMArena, EQ-Bench, Artificial Analysis, LiveBench, LLM Arena (русский). «Самый надёжный 
+бенчмарк — твой собственный».</p>
+<p id="p114"><strong>Деливераблы книги:</strong> главы 1–13 (<code>glava-*.md</code>), библиотека промптов (<a href="14.html">Библиотека промптов</a>), 
+рабочие процессы (<a href="15.html">Рабочие процессы</a>), Best of (<a href="16.html">Best of 2025–2026</a>), эта база знаний, план 
+(<code>00-master-plan.md</code>).</p></section><footer><a href="16.html">← Назад</a><a href="index.html">Оглавление →</a></footer></article></main></html>
